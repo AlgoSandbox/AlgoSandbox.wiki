@@ -25,7 +25,7 @@ The main folder structure for AlgoSandbox's codebase is as follows
 - `constants/` - Some constants
 - `lib/algo-sandbox` - The "standalone" AlgoSandbox library
 - `typings/` - Type definitions
-- `utils/ - Some utils
+- `utils/` - Some utils
 
 ### AlgoSandbox library
 
