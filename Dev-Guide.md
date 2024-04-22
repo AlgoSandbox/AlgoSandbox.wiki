@@ -4,7 +4,7 @@ This is the developer guide for AlgoSandbox. This guide assumes you have read th
 
 ## Getting started
 
-AlgoSandbox uses Bun and NextJS.
+AlgoSandbox uses Bun, NextJS and TailwindCSS.
 
 If you haven't installed Bun, you may install it [here](https://bun.sh/docs/installation).
 
@@ -22,6 +22,7 @@ The main folder structure for AlgoSandbox's codebase is as follows
 
 - `app/` - Pages for the app defined using NextJS' [App Router](https://nextjs.org/docs/app)
 - `components/` - React components for the UI
+  - `components/ui` - High-level UI components like Select, Input, which are built from Radix UI
 - `constants/` - Some constants
 - `lib/algo-sandbox` - The "standalone" AlgoSandbox library
 - `typings/` - Type definitions
@@ -331,5 +332,29 @@ import { a } from '@algo-sandbox/core'
 import { a } from '@algo-sandbox/problems/category-A/problemA'
 
 ```
+
+## Box format
+
+A box represents a ready-to-go configuration of components in AlgoSandbox.
+
+Currently, it has the following format:
+
+```ts
+export type SandboxBox = Readonly<{
+  problem: SandboxKeyWithParameters<SandboxProblemKey>;
+  algorithm: SandboxKeyWithParameters<SandboxAlgorithmKey>;
+  visualizers: Visualizers;
+  config?: BoxConfig;
+  componentNames?: Record<string, string | undefined>;
+}>;
+```
+
+### Design
+
+The design of the box format is made to be as modular and decoupled as possible.
+
+- Each component is referenced to by its _key_. Swapping out a component is as simple as swapping its key in the box definition.
+- Each component is given an alias in `box.config`. This allows the box config to refer to a component by its alias, rather than its actual key. This is so that if a component is swapped, the box config need not be modified, only the alias mapping does.
+- Each component can be given another name on the UI by assigning a custom name to its alias in `box.componentNames`
 
 
